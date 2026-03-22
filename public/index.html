@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WellBeing Companion — AI Health Assistant</title>
+  <meta name="description"
+    content="AI-Based PCOS Risk Awareness & Wellness Companion. Get personalized health tips for sleep, stress, mindfulness, and healthy habits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Baloo+2:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon anime-float">
+            <img src="image1.jpg" alt="Care Corner AI" class="avatar-img">
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">Care Corner</span>
+            <span class="logo-subtitle">AI Health Base</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="newChatBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New Chat</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-features">
+        <h3 class="features-title">Care Corner</h3>
+        <div class="feature-card"
+          data-prompt="Can you give me personalized diet adjustments and sleep optimization tips?">
+          <div class="feature-icon anime-float">🍎</div>
+          <span>Diet & Lifestyle</span>
+        </div>
+        <div class="feature-card" data-prompt="What are some techniques for stress relief and mood management?">
+          <div class="feature-icon anime-float" style="animation-delay: 0.2s">🧘‍♀️</div>
+          <span>Stress & Remedies</span>
+        </div>
+        <div class="feature-card" data-prompt="Can you log my daily symptoms and insights for my health tracking?">
+          <div class="feature-icon anime-float" style="animation-delay: 0.4s">📅</div>
+          <span>Daily Log</span>
+        </div>
+        <div class="feature-card" data-prompt="Share educational resources to boost my health knowledge.">
+          <div class="feature-icon anime-float" style="animation-delay: 0.6s">📚</div>
+          <span>Learn & Engage</span>
+        </div>
+      </div>
+
+      <!-- Chat History -->
+      <div class="chat-history" id="chatHistory">
+        <h3 class="history-title">Your Chats</h3>
+        <div class="history-list" id="historyList">
+          <!-- Chat history items rendered by JS -->
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="health-score">
+          <div class="score-ring">
+            <svg viewBox="0 0 36 36">
+              <path class="score-bg"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="score-fill" stroke-dasharray="48, 100"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <span class="score-value">48</span>
+          </div>
+          <div class="score-info">
+            <span class="score-label">Wellness Score</span>
+            <span class="score-status">Needs Improvement</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <!-- Top Bar -->
+      <header class="chat-header">
+        <button class="menu-toggle" id="menuToggle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <div class="header-info">
+          <h1 class="header-title">Care Corner AI</h1>
+          <div class="header-status">
+            <span class="status-dot"></span>
+            <span>Online — Powered by Gemini AI</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="themeToggle" title="Toggle theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Area -->
+      <div class="chat-messages" id="chatMessages">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon anime-float">
+            <img src="image1.jpg" alt="Welcome Avatar" class="avatar-img-large">
+          </div>
+          <h2 class="welcome-title">Welcome to Care Corner</h2>
+          <p class="welcome-subtitle">Your AI-powered wellness assistant. Ask me anything about tracking cycles, diet,
+            stress, or symptoms.</p>
+
+          <div class="quick-prompts">
+            <button class="quick-prompt" data-prompt="Can you give me personalized diet adjustments?">
+              <span class="qp-icon list-float">🍎</span>
+              <span class="qp-text">Diet & Lifestyle</span>
+            </button>
+            <button class="quick-prompt" data-prompt="What are some techniques for stress relief?">
+              <span class="qp-icon list-float" style="animation-delay: 0.1s">🧘‍♀️</span>
+              <span class="qp-text">Stress & Remedies</span>
+            </button>
+            <button class="quick-prompt" data-prompt="How can I monitor my cycle and daily logs?">
+              <span class="qp-icon list-float" style="animation-delay: 0.2s">🩸</span>
+              <span class="qp-text">Cycle Tracker</span>
+            </button>
+            <button class="quick-prompt" data-prompt="Set some personalized reminders to stay on track.">
+              <span class="qp-icon list-float" style="animation-delay: 0.3s">⏰</span>
+              <span class="qp-text">BloomAlert Reminder</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <div class="input-container">
+          <textarea id="messageInput" placeholder="Ask about your health & wellness..." rows="1"
+            maxlength="2000"></textarea>
+          <button class="send-btn" id="sendBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+        <p class="input-disclaimer">WellBeing Companion provides general wellness tips — not medical advice. Consult a
+          professional for health concerns.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
